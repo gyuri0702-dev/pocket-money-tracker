@@ -29,6 +29,8 @@
     .hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 26px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px}
     .hero h2{margin:0;font-size:1.55rem;letter-spacing:-.04em}
     .hero p{margin:6px 0 0;color:var(--muted);font-size:.88rem}
+    .hero-tagline{margin:9px 0 0;color:#5c6b5e;font-size:.95rem;font-weight:600;line-height:1.6;max-width:640px}
+    .hero #today{font-size:.82rem;color:#9aa59b;margin-top:7px}
     .actions{display:flex;gap:8px;flex-wrap:wrap}
     .btn{border:0;border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:800;transition:.2s;font-size:.88rem}
     .btn:hover{transform:translateY(-1px);filter:saturate(1.05)}
@@ -300,7 +302,7 @@
 
     <main class="main">
       <header class="hero" id="dashboard">
-        <div><h2>나의 용돈 한눈에 보기 ☁️</h2><p id="today"></p></div>
+        <div><h2>나의 용돈 한눈에 보기 ☁️</h2><p class="hero-tagline">수입·지출·저축·예산을 한 화면에 담은 나만의 용돈 대시보드 — 작은 기록이 모여 든든한 습관이 돼요 🌱</p><p id="today"></p></div>
       </header>
 
       <div class="banner" id="banner" role="alert"></div>
