@@ -103,6 +103,21 @@
     .icon-btn{border:0;background:transparent;color:#9aa59b;cursor:pointer;padding:7px 8px;border-radius:8px;font-size:.8rem;font-weight:700}
     .icon-btn:hover{background:#eef3ec;color:var(--green-dark)}
     .icon-btn.del:hover{background:var(--peach-soft);color:var(--danger)}
+    .icon-btn.carry:hover{background:var(--blue-soft);color:#4d7d90}
+
+    /* 거래 2열 보드 (왼쪽 수입 · 오른쪽 지출, 가운데 구분선) */
+    .tx-board{display:grid;grid-template-columns:1fr 1fr;gap:0}
+    .tx-col{min-width:0;padding:0 18px}
+    .tx-col-income{border-right:2px solid var(--line)}
+    .tx-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:1rem;font-weight:900}
+    .tx-col-head b{font-variant-numeric:tabular-nums;font-size:1.05rem}
+    .tx-col-income .tx-col-head b{color:#5d9b66}
+    .tx-col-expense .tx-col-head b{color:var(--danger)}
+    /* 저장된 거래 정보 글자 크게 */
+    .tx-board .tx-title{font-size:1.02rem}
+    .tx-board .tx-sub{font-size:.82rem}
+    .tx-board .tx-amount{font-size:1.08rem}
+    .tx-board .tx-dot{width:42px;height:42px;font-size:1.25rem}
 
     .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
     .month-nav{display:flex;align-items:center;gap:6px;background:#f1f5f0;border-radius:12px;padding:4px}
@@ -180,6 +195,26 @@
     .policy-link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:var(--green);color:#fff;padding:8px 11px;border-radius:10px;font-size:.76rem;font-weight:800}
     .policy-link:hover{background:#78a87c}
 
+    /* 방명록 (공용 · Supabase 저장) */
+    .gb-form{display:grid;gap:10px;margin-bottom:18px}
+    .gb-row{display:flex;gap:10px;flex-wrap:wrap}
+    .gb-row .gb-nick{flex:none;width:170px}
+    .gb-row .gb-msg{flex:1;min-width:180px}
+    .gb-form input,.gb-form textarea{width:100%;padding:11px 12px;border:1px solid #dfe9dc;border-radius:12px;background:#fbfdf9;color:var(--text);outline:none;font-family:inherit;resize:vertical}
+    .gb-form input:focus,.gb-form textarea:focus{border-color:#9fc89c;box-shadow:0 0 0 3px var(--green-soft)}
+    .gb-form textarea{min-height:46px;line-height:1.55}
+    .gb-form .err{display:none;color:var(--danger);font-size:.76rem;font-weight:700}
+    .gb-form.invalid .err{display:block}
+    .gb-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .gb-count{font-size:.74rem;color:var(--muted)}
+    .gb-list{display:grid;gap:11px}
+    .gb-item{padding:14px 16px;border:1px solid #edf1eb;background:#fafcf9;border-radius:16px}
+    .gb-item-head{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+    .gb-avatar{width:30px;height:30px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;font-size:.9rem;font-weight:900;color:#4d7d90;flex:none}
+    .gb-name{font-weight:900;font-size:.9rem;overflow-wrap:anywhere}
+    .gb-time{font-size:.72rem;color:var(--muted);margin-left:auto}
+    .gb-text{font-size:.88rem;line-height:1.65;color:#4c5b4f;white-space:pre-wrap;overflow-wrap:anywhere}
+
     .modal{position:fixed;inset:0;background:rgba(46,62,49,.35);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
     .modal.open{display:flex}
     .modal-box{width:min(460px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:22px;padding:23px;box-shadow:0 20px 70px rgba(46,62,49,.2)}
@@ -205,8 +240,12 @@
     .budget-grid .brow{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;font-size:.84rem;font-weight:800}
     .budget-grid input{width:100%;padding:9px 11px;border:1px solid #dfe9dc;border-radius:10px;background:#fbfdf9;outline:none}
     .budget-grid input:focus{border-color:#9fc89c;box-shadow:0 0 0 3px var(--green-soft)}
+    .budget-add{display:flex;gap:8px;margin-top:10px}
+    .budget-add input{flex:1;min-width:0;padding:9px 11px;border:1px solid #dfe9dc;border-radius:10px;background:#fbfdf9;outline:none}
+    .budget-add input:focus{border-color:#9fc89c;box-shadow:0 0 0 3px var(--green-soft)}
+    .budget-add .btn{flex:none;white-space:nowrap}
 
-    .toast{position:fixed;bottom:20px;right:20px;background:#344238;color:#fff;padding:12px 16px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.2s;z-index:20;font-size:.86rem;max-width:calc(100vw - 40px);pointer-events:none}
+    .toast{position:fixed;bottom:20px;right:20px;background:#344238;color:#fff;padding:15px 20px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.2s;z-index:20;font-size:1.02rem;font-weight:700;box-shadow:0 10px 30px rgba(46,62,49,.25);max-width:calc(100vw - 40px);pointer-events:none}
     .toast.show{opacity:1;transform:translateY(0)}
     .toast.error{background:#a65f55}
     .toast.success{background:#4f7a54}
@@ -226,6 +265,9 @@
       .section{padding:17px}
       html{scroll-padding-top:120px}
       .section{scroll-margin-top:120px}
+      .tx-board{grid-template-columns:1fr;gap:18px}
+      .tx-col{padding:0}
+      .tx-col-income{border-right:0;border-bottom:2px solid var(--line);padding-bottom:18px}
     }
     @media(max-width:480px){
       .layout{padding:10px}
@@ -251,7 +293,7 @@
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark">🌱</span><div><h1>용돈플래너</h1><p>가볍게 기록하고, 차근차근 모아요</p></div></div>
       <nav class="nav" aria-label="페이지 메뉴">
-        <a class="active" href="#dashboard">📊 대시보드</a><a href="#transactions">💳 거래내역</a><a href="#goals">🎯 목표</a><a href="#essential">📋 필수지출</a><a href="#budget">💰 예산</a><a href="#policy">🏛️ 지원금 정책</a>
+        <a class="active" href="#dashboard">📊 대시보드</a><a href="#transactions">💳 거래내역</a><a href="#goals">🎯 목표</a><a href="#essential">📋 필수지출</a><a href="#budget">💰 예산</a><a href="#policy">🏛️ 지원금 정책</a><a href="#guestbook">💬 방명록</a>
       </nav>
       <div class="tip"><strong>💡 오늘의 작은 습관</strong>작은 기록이 모이면 나만의 소비 흐름이 보여요.</div>
     </aside>
@@ -259,11 +301,6 @@
     <main class="main">
       <header class="hero" id="dashboard">
         <div><h2>나의 용돈 한눈에 보기 ☁️</h2><p id="today"></p></div>
-        <div class="actions">
-          <button class="btn btn-soft" data-act="open-goal">＋ 목표 추가</button>
-          <button class="btn btn-yellow" data-act="open-ess">＋ 필수지출 추가</button>
-          <button class="btn btn-green" data-act="open-tx">＋ 거래 기록</button>
-        </div>
       </header>
 
       <div class="banner" id="banner" role="alert"></div>
@@ -294,21 +331,27 @@
 
       <section class="section" id="transactions">
         <div class="section-head">
-          <div><h3>💳 거래내역</h3><div class="section-note">월별로 확인하고, 항목을 눌러 수정하거나 삭제할 수 있어요.</div></div>
-          <button class="btn btn-green" data-act="open-tx">＋ 거래 기록</button>
+          <div><h3>💳 거래내역</h3><div class="section-note">이번 달 내역만 보여요. 왼쪽은 수입, 오른쪽은 지출이에요. 항목을 눌러 수정·삭제하거나, 이월 버튼으로 수입↔지출을 옮길 수 있어요.</div></div>
+          <div class="actions">
+            <button class="btn btn-green" data-act="open-income">＋ 수입</button>
+            <button class="btn btn-yellow" data-act="open-expense">＋ 지출</button>
+          </div>
         </div>
         <div class="toolbar">
           <div class="month-nav"><button data-act="month-prev" aria-label="이전 달">‹</button><span id="txMonthLabel"></span><button data-act="month-next" aria-label="다음 달">›</button></div>
-          <button class="chip active" data-act="tx-type" data-type="all">전체</button>
-          <button class="chip" data-act="tx-type" data-type="income">수입</button>
-          <button class="chip" data-act="tx-type" data-type="expense">지출</button>
-        </div>
-        <div class="toolbar">
-          <select id="txCatFilter" aria-label="카테고리 필터"></select>
           <input id="txSearch" type="text" placeholder="항목 검색" maxlength="40" aria-label="항목 검색">
         </div>
         <div class="month-summary" id="txSummary"></div>
-        <div class="tx-list" id="txList"><div class="loading">불러오는 중…</div></div>
+        <div class="tx-board">
+          <div class="tx-col tx-col-income">
+            <div class="tx-col-head"><span>🌿 수입</span><b id="txIncomeTotal">₩0</b></div>
+            <div class="tx-list" id="txIncomeList"><div class="loading">불러오는 중…</div></div>
+          </div>
+          <div class="tx-col tx-col-expense">
+            <div class="tx-col-head"><span>🍑 지출</span><b id="txExpenseTotal">₩0</b></div>
+            <div class="tx-list" id="txExpenseList"><div class="loading">불러오는 중…</div></div>
+          </div>
+        </div>
       </section>
 
       <section class="section" id="goals">
@@ -343,20 +386,48 @@
         </div>
         <div class="policy-grid" id="policyGrid"></div>
       </section>
+
+      <section class="section" id="guestbook">
+        <div class="section-head">
+          <div><h3>💬 방명록</h3><div class="section-note">모든 방문자가 함께 보는 공간이에요. 닉네임과 한마디를 남겨 주세요. (여기에 남긴 글만 모두에게 공유되고, 거래·목표 등 개인 기록은 공유되지 않아요.)</div></div>
+        </div>
+        <div class="banner" id="gbBanner" role="alert"></div>
+        <form class="gb-form" id="gbForm" novalidate>
+          <div class="gb-row">
+            <input class="gb-nick" id="gbNick" type="text" maxlength="20" placeholder="닉네임" autocomplete="off" aria-label="닉네임">
+            <textarea class="gb-msg" id="gbMsg" maxlength="500" rows="1" placeholder="따뜻한 한마디를 남겨 주세요 🌿" aria-label="방명록 내용"></textarea>
+          </div>
+          <div class="err" id="gbErr"></div>
+          <div class="gb-bottom">
+            <span class="gb-count"><span id="gbMsgCount">0</span>/500자</span>
+            <button class="btn btn-green" type="submit" id="gbSubmit">방명록 남기기</button>
+          </div>
+        </form>
+        <div class="gb-list" id="gbList"><div class="loading">불러오는 중…</div></div>
+      </section>
     </main>
   </div>
 
   <!-- 거래 모달 -->
   <div class="modal" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle"><div class="modal-box"><div class="modal-head"><h3 id="txModalTitle">거래 기록 추가</h3><button class="close" type="button" data-act="close-modal" aria-label="닫기">✕</button></div>
-    <form id="txForm" novalidate><input type="hidden" id="txId">
-      <div class="field-row">
-        <div class="field"><label for="txType">구분</label><select id="txType"><option value="expense">지출</option><option value="income">수입</option></select></div>
-        <div class="field"><label for="txCategory">카테고리</label><select id="txCategory"></select></div>
-      </div>
+    <form id="txForm" novalidate><input type="hidden" id="txId"><input type="hidden" id="txType" value="expense">
+      <div class="field"><label for="txCategory">카테고리</label><select id="txCategory"></select></div>
       <div class="field" id="fTxName"><label for="txName">항목</label><input id="txName" type="text" maxlength="40" placeholder="예: 간식, 용돈" autocomplete="off"><div class="err"></div></div>
       <div class="field" id="fTxAmount"><label for="txAmount">금액 (원)</label><input id="txAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="금액 입력"><div class="err"></div></div>
       <div class="field" id="fTxDate"><label for="txDate">날짜</label><input id="txDate" type="date"><div class="err"></div></div>
       <div class="modal-actions"><button type="button" class="btn btn-soft" data-act="close-modal">취소</button><button class="btn btn-green" type="submit">저장</button></div>
+    </form></div></div>
+
+  <!-- 이월 모달 -->
+  <div class="modal" id="carryModal" role="dialog" aria-modal="true" aria-labelledby="carryModalTitle"><div class="modal-box"><div class="modal-head"><h3 id="carryModalTitle">이월하기</h3><button class="close" type="button" data-act="close-modal" aria-label="닫기">✕</button></div>
+    <form id="carryForm" novalidate><input type="hidden" id="carrySourceId">
+      <p class="confirm-text" id="carryInfo" style="margin-top:0"></p>
+      <div class="field" id="fCarryName"><label for="carryName">이월될 항목 이름</label><input id="carryName" type="text" maxlength="40" placeholder="예: 남은 용돈 이월" autocomplete="off"><div class="err"></div></div>
+      <div class="field-row">
+        <div class="field"><label for="carryCategory">카테고리</label><select id="carryCategory"></select></div>
+        <div class="field" id="fCarryAmount"><label for="carryAmount">이월 금액 (원)</label><input id="carryAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="금액 입력"><div class="err"></div></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn btn-soft" data-act="close-modal">취소</button><button class="btn btn-green" type="submit">이월하기</button></div>
     </form></div></div>
 
   <!-- 목표 모달 -->
@@ -398,6 +469,10 @@
       <div class="field" id="fBudgetTotal"><label for="budgetTotal">월 전체 예산 (원) <small>비우면 설정 안 함</small></label><input id="budgetTotal" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 300000"><div class="err"></div></div>
       <label style="display:block;font-size:.82rem;font-weight:800;margin-bottom:8px">카테고리별 예산 <small style="font-weight:600;color:var(--muted)">(선택)</small></label>
       <div class="budget-grid" id="budgetCats"></div>
+      <div class="budget-add">
+        <input id="budgetNewCat" type="text" maxlength="12" placeholder="새 카테고리 이름 (예: 반려동물)" autocomplete="off" aria-label="새 카테고리 이름">
+        <button type="button" class="btn btn-soft btn-sm" id="budgetAddCat">＋ 카테고리 추가</button>
+      </div>
       <div class="err" id="budgetErr" style="display:none;color:var(--danger);font-size:.76rem;font-weight:700;margin-top:8px"></div>
       <div class="modal-actions"><button type="button" class="btn btn-soft" data-act="close-modal">취소</button><button class="btn btn-green" type="submit">저장</button></div>
     </form></div></div>
@@ -420,17 +495,17 @@
 
     const policies=[
       {category:'savings',icon:'💰',name:'청년도약계좌',org:'서민금융진흥원',desc:'매월 납입하며 정부기여금과 이자 혜택을 통해 자산 형성을 돕는 청년 금융상품입니다.',age:'청년 대상',url:'https://ylaccount.kinfa.or.kr/'},
-      {category:'savings',icon:'🌱',name:'청년내일저축계좌',org:'자산형성포털',desc:'근로·사업소득이 있는 청년의 저축에 정부지원금을 더해 자산 형성을 지원합니다.',age:'소득·가구 요건 확인',url:'https://hope.welfareinfo.or.kr/'},
+      {category:'savings',icon:'🌱',name:'청년내일저축계좌',org:'복지로',desc:'근로·사업소득이 있는 청년의 저축에 정부지원금을 더해 자산 형성을 지원합니다.',age:'소득·가구 요건 확인',url:'https://www.bokjiro.go.kr/'},
       {category:'savings',icon:'🏦',name:'햇살론유스',org:'서민금융진흥원',desc:'대학생과 취업준비생 등 청년층의 금융 부담을 덜기 위한 서민금융 상품입니다.',age:'청년·대학생 등',url:'https://www.kinfa.or.kr/'},
       {category:'housing',icon:'🏠',name:'청년월세 한시 특별지원',org:'복지로',desc:'청년의 주거비 부담을 덜기 위한 월세 지원 사업입니다. 신청 기간과 소득·주거 요건을 확인하세요.',age:'청년 가구 대상',url:'https://www.bokjiro.go.kr/'},
       {category:'housing',icon:'🔑',name:'청년전용 버팀목전세자금',org:'주택도시기금',desc:'청년의 전세자금 마련을 돕는 정책 대출 상품으로 자격, 한도, 금리를 확인할 수 있습니다.',age:'무주택 청년 등',url:'https://nhuf.molit.go.kr/'},
       {category:'housing',icon:'🏡',name:'청년 주택드림 청약통장',org:'주택도시기금',desc:'청년의 내 집 마련과 자산 형성을 돕는 청약통장 상품입니다. 가입 조건 및 혜택을 확인하세요.',age:'청년 무주택자 등',url:'https://nhuf.molit.go.kr/'},
       {category:'job',icon:'🧑‍💻',name:'국민취업지원제도',org:'고용24',desc:'취업을 준비하는 구직자에게 취업지원 서비스와 요건에 따른 구직촉진수당을 제공합니다.',age:'구직자 대상',url:'https://www.work24.go.kr/'},
       {category:'job',icon:'🚀',name:'청년일자리도약장려금',org:'고용24',desc:'청년 고용과 취업 기회를 지원하는 사업입니다. 참여 기업 및 지원 요건을 공식 안내에서 확인하세요.',age:'청년·기업 대상',url:'https://www.work24.go.kr/'},
-      {category:'job',icon:'🛠️',name:'국민내일배움카드',org:'고용24',desc:'직업능력 개발 훈련비를 지원해 취업과 직무 역량 향상을 돕는 제도입니다.',age:'훈련 희망자',url:'https://www.work24.go.kr/'},
+      {category:'job',icon:'🛠️',name:'국민내일배움카드',org:'고용24',desc:'직업능력 개발 훈련비를 지원해 취업과 직무 역량 향상을 돕는 제도입니다.',age:'훈련 희망자',url:'https://www.hrd.go.kr/'},
       {category:'education',icon:'🎓',name:'국가장학금',org:'한국장학재단',desc:'대학생의 등록금 부담을 줄이기 위한 장학금입니다. 학기별 신청 일정과 소득 구간을 확인하세요.',age:'대학생 대상',url:'https://www.kosaf.go.kr/'},
       {category:'education',icon:'📚',name:'국가근로장학금',org:'한국장학재단',desc:'대학생이 교내·외 근로를 통해 학비와 생활비를 마련하도록 지원하는 장학 제도입니다.',age:'대학생 대상',url:'https://www.kosaf.go.kr/'},
-      {category:'education',icon:'💻',name:'K-디지털 트레이닝',org:'고용24',desc:'디지털·신기술 분야의 실무 중심 훈련을 지원하는 직업훈련 과정입니다.',age:'훈련 희망자',url:'https://www.work24.go.kr/'}
+      {category:'education',icon:'💻',name:'K-디지털 트레이닝',org:'고용24',desc:'디지털·신기술 분야의 실무 중심 훈련을 지원하는 직업훈련 과정입니다.',age:'훈련 희망자',url:'https://www.hrd.go.kr/'}
     ];
 
     /* ===== 유틸 ===== */
@@ -472,7 +547,11 @@
       });
       const s=raw.settings||{};
       d.settings.monthlyBudget=validAmount(Number(s.monthlyBudget))?Number(s.monthlyBudget):0;
-      if(s.categoryBudgets&&typeof s.categoryBudgets==='object')CATS_EXP.forEach(c=>{const v=Number(s.categoryBudgets[c]);if(validAmount(v))d.settings.categoryBudgets[c]=v});
+      // 기본 카테고리 + 사용자가 추가한 카테고리 모두 보존 (이름 12자 이내)
+      if(s.categoryBudgets&&typeof s.categoryBudgets==='object')Object.keys(s.categoryBudgets).forEach(c=>{
+        const name=String(c||'').trim().slice(0,12);if(!name)return;
+        const v=Number(s.categoryBudgets[c]);if(validAmount(v))d.settings.categoryBudgets[name]=v;
+      });
       return d;
     }
     function loadData(){
@@ -506,7 +585,7 @@
     function isPaid(e){return e.recurring?e.paidMonth===nowYm():!!e.paid}
 
     /* ===== 화면 상태 ===== */
-    const view={month:nowYm(),type:'all',cat:'all',q:''};
+    const view={month:nowYm(),q:''};
 
     /* ===== 렌더 ===== */
     function renderStats(cur,prev){
@@ -563,7 +642,7 @@
         else if(used>=80)out.push({t:'warn',ic:'⚠️',m:`월 예산의 ${used}%를 사용했어요. 남은 예산은 ${money(mb-cur.expense)}이에요.`});
         else out.push({t:'good',ic:'💚',m:`월 예산의 ${used}%를 사용했어요. 남은 예산은 ${money(mb-cur.expense)}이에요.`});
       }
-      const overCats=CATS_EXP.filter(c=>data.settings.categoryBudgets[c]&&(cur.byCat[c]||0)>data.settings.categoryBudgets[c]);
+      const overCats=Object.keys(data.settings.categoryBudgets).filter(c=>data.settings.categoryBudgets[c]&&(cur.byCat[c]||0)>data.settings.categoryBudgets[c]);
       if(overCats.length)out.push({t:'bad',ic:'🚨',m:`예산을 넘긴 카테고리: ${overCats.join(', ')}`});
       const unpaid=data.essentials.filter(e=>!isPaid(e));
       if(unpaid.length)out.push({t:'warn',ic:'📋',m:`아직 결제 전인 필수지출이 ${unpaid.length}건(${money(unpaid.reduce((s,e)=>s+e.amount,0))}) 있어요.`});
@@ -578,7 +657,8 @@
 
     function txRow(t){
       const sign=t.type==='income'?'+':'−';
-      return `<div class="tx-row ${t.type}"><div class="tx-dot">${catIcon(t.category)}</div><div class="tx-copy"><div class="tx-title">${safe(t.name)}</div><div class="tx-sub">${t.type==='income'?'수입':'지출'} · ${safe(t.category)} · ${fmtDate(t.date)}</div></div><div class="tx-amount ${t.type}">${sign}${money(t.amount)}</div><div class="row-actions"><button class="icon-btn" data-act="edit-tx" data-id="${safe(t.id)}" aria-label="${safe(t.name)} 수정">수정</button><button class="icon-btn del" data-act="del-tx" data-id="${safe(t.id)}" aria-label="${safe(t.name)} 삭제">삭제</button></div></div>`;
+      const carryLabel=t.type==='income'?'지출로 이월':'수입으로 이월';
+      return `<div class="tx-row ${t.type}"><div class="tx-dot">${catIcon(t.category)}</div><div class="tx-copy"><div class="tx-title">${safe(t.name)}</div><div class="tx-sub">${safe(t.category)} · ${fmtDate(t.date)}</div></div><div class="tx-amount ${t.type}">${sign}${money(t.amount)}</div><div class="row-actions"><button class="icon-btn carry" data-act="carry-tx" data-id="${safe(t.id)}" aria-label="${safe(t.name)} ${carryLabel}" title="${carryLabel}">이월</button><button class="icon-btn" data-act="edit-tx" data-id="${safe(t.id)}" aria-label="${safe(t.name)} 수정">수정</button><button class="icon-btn del" data-act="del-tx" data-id="${safe(t.id)}" aria-label="${safe(t.name)} 삭제">삭제</button></div></div>`;
     }
     function catBars(cur){
       const entries=Object.entries(cur.byCat).sort((a,b)=>b[1]-a[1]);
@@ -589,20 +669,18 @@
 
     function renderTransactions(){
       $('txMonthLabel').textContent=ymLabel(view.month);
-      document.querySelectorAll('[data-act="tx-type"]').forEach(b=>b.classList.toggle('active',b.dataset.type===view.type));
-      const sel=$('txCatFilter');const cats=view.type==='income'?CATS_INC:view.type==='expense'?CATS_EXP:[...CATS_EXP,...CATS_INC];
-      if(view.cat!=='all'&&!cats.includes(view.cat))view.cat='all';
-      sel.innerHTML='<option value="all">모든 카테고리</option>'+cats.map(c=>`<option value="${c}">${catIcon(c)} ${c}</option>`).join('');sel.value=view.cat;
       const monthList=txIn(view.month);
       const inc=monthList.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=monthList.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
       $('txSummary').innerHTML=`<span>수입 <b style="color:#5d9b66">+${money(inc)}</b></span><span>지출 <b style="color:var(--danger)">−${money(exp)}</b></span><span>합계 <b class="${inc-exp<0?'neg':''}">${inc-exp<0?'−':''}${money(Math.abs(inc-exp))}</b></span>`;
+      $('txIncomeTotal').textContent='+'+money(inc);
+      $('txExpenseTotal').textContent='−'+money(exp);
       const q=view.q.trim().toLowerCase();
-      const list=monthList.filter(t=>(view.type==='all'||t.type===view.type)&&(view.cat==='all'||t.category===view.cat)&&(!q||t.name.toLowerCase().includes(q))).sort((a,b)=>new Date(b.date)-new Date(a.date)||b.created-a.created);
-      let html;
-      if(list.length)html=list.map(txRow).join('');
-      else if(!data.transactions.length)html='<div class="empty">아직 거래내역이 없어요. 첫 기록을 추가해 보세요 🌱<br><button class="btn btn-green btn-sm" data-act="open-tx">＋ 거래 기록</button></div>';
-      else html='<div class="empty">조건에 맞는 거래가 없어요 🔍</div>';
-      $('txList').innerHTML=html;
+      const byType=type=>monthList.filter(t=>t.type===type&&(!q||t.name.toLowerCase().includes(q))).sort((a,b)=>new Date(b.date)-new Date(a.date)||b.created-a.created);
+      const incList=byType('income'),expList=byType('expense');
+      const emptyMsg=(label,act)=>`<div class="empty">이번 달 ${label} 기록이 없어요 🌱<br><button class="btn btn-soft btn-sm" data-act="${act}">＋ ${label} 기록</button></div>`;
+      const noMatch='<div class="empty">조건에 맞는 거래가 없어요 🔍</div>';
+      $('txIncomeList').innerHTML=incList.length?incList.map(txRow).join(''):(q&&monthList.some(t=>t.type==='income')?noMatch:emptyMsg('수입','open-income'));
+      $('txExpenseList').innerHTML=expList.length?expList.map(txRow).join(''):(q&&monthList.some(t=>t.type==='expense')?noMatch:emptyMsg('지출','open-expense'));
     }
 
     function renderGoals(){
@@ -628,7 +706,9 @@
     }
     function renderBudget(cur){
       const mb=data.settings.monthlyBudget,cb=data.settings.categoryBudgets;
-      const hasCat=CATS_EXP.some(c=>cb[c]);
+      const allCats=[...CATS_EXP,...Object.keys(cb).filter(c=>!CATS_EXP.includes(c)),...Object.keys(cur.byCat).filter(c=>!CATS_EXP.includes(c)&&!(c in cb))];
+      const uniqCats=[...new Set(allCats)];
+      const hasCat=Object.keys(cb).length>0;
       if(!mb&&!hasCat){
         $('budgetBox').innerHTML=`<div class="empty">아직 설정한 예산이 없어요 💰<br>월 예산이나 카테고리별 예산을 정하면 초과 여부를 바로 알려 드려요.<br><button class="btn btn-yellow btn-sm" data-act="open-budget">예산 설정하기</button></div>`;
         return;
@@ -638,11 +718,11 @@
         const over=cur.expense>mb,p=pct(cur.expense,mb);
         html+=`<div class="budget-total"><div class="goal-meta"><span><b>${ymLabel(nowYm())} 월 예산</b></span><span class="badge ${over?'over':p>=80?'warn':''}">${over?'초과':p+'% 사용'}</span></div>${budgetBar(cur.expense,mb)}<div class="goal-meta"><span>지출 <strong>${money(cur.expense)}</strong> / ${money(mb)}</span><span class="${over?'neg':''}">${over?money(cur.expense-mb)+' 초과':money(mb-cur.expense)+' 남음'}</span></div></div>`;
       }
-      const rows=CATS_EXP.filter(c=>cb[c]||cur.byCat[c]).map(c=>{
+      const rows=uniqCats.filter(c=>cb[c]||cur.byCat[c]).map(c=>{
         const spent=cur.byCat[c]||0,b=cb[c];
-        if(!b)return `<div class="cat-row"><div class="cat-top"><span>${catIcon(c)} ${c}</span><span class="amt">${money(spent)}</span></div><div class="cat-note">예산 미설정</div></div>`;
+        if(!b)return `<div class="cat-row"><div class="cat-top"><span>${catIcon(c)} ${safe(c)}</span><span class="amt">${money(spent)}</span></div><div class="cat-note">예산 미설정</div></div>`;
         const over=spent>b,p=pct(spent,b);
-        return `<div class="cat-row"><div class="cat-top"><span>${catIcon(c)} ${c}</span><span class="badge ${over?'over':p>=80?'warn':''}">${over?'초과':p+'%'}</span><span class="amt">${money(spent)} / ${money(b)}</span></div>${budgetBar(spent,b)}<div class="cat-note ${over?'over':''}">${over?money(spent-b)+' 초과했어요':money(b-spent)+' 남았어요'}</div></div>`;
+        return `<div class="cat-row"><div class="cat-top"><span>${catIcon(c)} ${safe(c)}</span><span class="badge ${over?'over':p>=80?'warn':''}">${over?'초과':p+'%'}</span><span class="amt">${money(spent)} / ${money(b)}</span></div>${budgetBar(spent,b)}<div class="cat-note ${over?'over':''}">${over?money(spent-b)+' 초과했어요':money(b-spent)+' 남았어요'}</div></div>`;
       });
       html+=`<div class="cat-list">${rows.join('')||'<div class="empty">이번 달 지출 기록이 없어요 🍰</div>'}</div>`;
       $('budgetBox').innerHTML=html;
@@ -657,6 +737,61 @@
     /* ===== 정책 ===== */
     function renderPolicies(filter='all'){const grid=$('policyGrid');const f=filter==='all'?policies:policies.filter(p=>p.category===filter);grid.innerHTML=f.map(p=>`<article class="policy-card" data-category="${p.category}"><div class="policy-top"><div class="policy-icon">${p.icon}</div><div class="policy-info"><div class="policy-name">${p.name}</div><div class="policy-org">${p.org}</div></div><span class="policy-tag">${({savings:'저축·금융',housing:'주거',job:'취업·일자리',education:'교육'})[p.category]}</span></div><p class="policy-desc">${p.desc}</p><div class="policy-bottom"><span class="policy-age">${p.age}</span><a class="policy-link" href="${p.url}" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a></div></article>`).join('')}
     function filterPolicies(filter,button){document.querySelectorAll('#policy .chip').forEach(i=>i.classList.remove('active'));button.classList.add('active');renderPolicies(filter)}
+
+    /* ===== 방명록 (공용 · Supabase 저장) ===== */
+    const GB_API='/api?resource=guestbook';
+    function gbBanner(msg,kind){const b=$('gbBanner');if(!msg){b.className='banner';b.textContent='';return}b.textContent=msg;b.className='banner show '+(kind||'warn')}
+    function gbTime(iso){
+      const d=new Date(iso);if(isNaN(d))return '';
+      const diff=Date.now()-d.getTime(),m=Math.floor(diff/60000);
+      if(m<1)return '방금 전';
+      if(m<60)return m+'분 전';
+      const h=Math.floor(m/60);if(h<24)return h+'시간 전';
+      const day=Math.floor(h/24);if(day<7)return day+'일 전';
+      return d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+    }
+    function gbInitial(name){const s=String(name||'').trim();return s?s[0].toUpperCase():'💬'}
+    function renderGuestbook(list){
+      const box=$('gbList');
+      if(!Array.isArray(list)||!list.length){box.innerHTML='<div class="empty">아직 방명록이 없어요. 첫 글을 남겨 보세요 💬</div>';return}
+      box.innerHTML=list.map(g=>`<article class="gb-item"><div class="gb-item-head"><span class="gb-avatar">${safe(gbInitial(g.nickname))}</span><span class="gb-name">${safe(g.nickname)}</span><span class="gb-time">${safe(gbTime(g.created_at))}</span></div><div class="gb-text">${safe(g.message)}</div></article>`).join('');
+    }
+    async function loadGuestbook(){
+      const box=$('gbList');box.innerHTML='<div class="loading">불러오는 중…</div>';gbBanner('');
+      try{
+        const res=await fetch(GB_API+'&action=list');
+        if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||('서버 오류 ('+res.status+')'))}
+        const data=await res.json();
+        renderGuestbook(data);
+      }catch(err){
+        box.innerHTML='<div class="empty">방명록을 불러오지 못했어요 😢<br><button class="btn btn-soft btn-sm" data-act="gb-reload">다시 시도</button></div>';
+        gbBanner('방명록 서버에 연결하지 못했어요. 인터넷 연결을 확인하거나, 로컬에서는 "netlify dev"로 실행해 주세요.','error');
+      }
+    }
+    const gbMsgEl=$('gbMsg');
+    gbMsgEl.addEventListener('input',()=>{$('gbMsgCount').textContent=gbMsgEl.value.length;gbMsgEl.style.height='auto';gbMsgEl.style.height=Math.min(gbMsgEl.scrollHeight,160)+'px'});
+    function gbSetErr(msg){const f=$('gbForm');if(!msg){f.classList.remove('invalid');$('gbErr').textContent='';return}f.classList.add('invalid');$('gbErr').textContent=msg}
+    $('gbForm').addEventListener('submit',async e=>{
+      e.preventDefault();gbSetErr('');
+      const nickname=$('gbNick').value.trim(),message=gbMsgEl.value.trim();
+      if(!nickname){gbSetErr('닉네임을 입력해 주세요.');$('gbNick').focus();return}
+      if(nickname.length>20){gbSetErr('닉네임은 20자 이내로 입력해 주세요.');return}
+      if(!message){gbSetErr('방명록 내용을 입력해 주세요.');gbMsgEl.focus();return}
+      if(message.length>500){gbSetErr('방명록은 500자 이내로 입력해 주세요.');return}
+      const btn=$('gbSubmit'),label=btn.textContent;btn.disabled=true;btn.textContent='저장 중…';
+      try{
+        const res=await fetch(GB_API+'&action=add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname,message})});
+        const out=await res.json().catch(()=>({}));
+        if(!res.ok)throw new Error(out.error||('서버 오류 ('+res.status+')'));
+        $('gbForm').reset();$('gbMsgCount').textContent='0';gbMsgEl.style.height='auto';
+        notify('방명록을 남겼어요! 💬','success');
+        await loadGuestbook();
+        $('guestbook').scrollIntoView({behavior:'smooth',block:'start'});
+      }catch(err){
+        gbSetErr(err.message||'방명록을 저장하지 못했어요.');
+        notify('방명록을 저장하지 못했어요.','error');
+      }finally{btn.disabled=false;btn.textContent=label}
+    });
 
     /* ===== 모달/폼 공통 ===== */
     let lastFocus=null;
@@ -682,15 +817,17 @@
 
     /* ===== 거래 ===== */
     function fillTxCats(type,sel){const list=type==='income'?CATS_INC:CATS_EXP;$('txCategory').innerHTML=list.map(c=>`<option value="${c}">${catIcon(c)} ${c}</option>`).join('');if(sel&&list.includes(sel))$('txCategory').value=sel}
-    function openTx(id){
+    // type: 'income' | 'expense' (신규), 수정 시 id로 기존 유형 사용
+    function openTx(type,id){
       const f=$('txForm');f.reset();clearErrors(f);
       const t=id&&data.transactions.find(x=>x.id===id);
-      $('txId').value=t?t.id:'';$('txModalTitle').textContent=t?'거래 수정':'거래 기록 추가';
-      $('txType').value=t?t.type:'expense';fillTxCats($('txType').value,t&&t.category);
+      const txType=t?t.type:(type==='income'?'income':'expense');
+      $('txId').value=t?t.id:'';$('txType').value=txType;
+      $('txModalTitle').textContent=t?(txType==='income'?'수입 수정':'지출 수정'):(txType==='income'?'수입 기록 추가':'지출 기록 추가');
+      fillTxCats(txType,t&&t.category);
       $('txName').value=t?t.name:'';$('txAmount').value=t?t.amount:'';$('txDate').value=t?dateInput(t.date):dateInput(new Date().toISOString());
       openModal('txModal');
     }
-    $('txType').addEventListener('change',()=>fillTxCats($('txType').value));
     $('txForm').addEventListener('submit',e=>{
       e.preventDefault();clearErrors(e.target);
       const name=readName('txName','fTxName','항목'),amount=readAmount('txAmount','fTxAmount');
@@ -711,6 +848,43 @@
         save('거래를 삭제했어요.');
       });
     }
+
+    /* ===== 이월 (같은 달 안에서 수입↔지출 이동, 원본은 그대로 유지) ===== */
+    function openCarry(id){
+      const t=data.transactions.find(x=>x.id===id);if(!t)return;
+      const f=$('carryForm');f.reset();clearErrors(f);
+      const toType=t.type==='income'?'expense':'income';
+      const toList=toType==='income'?CATS_INC:CATS_EXP;
+      $('carrySourceId').value=t.id;
+      $('carryModalTitle').textContent=t.type==='income'?'수입 → 지출 이월':'지출 → 수입 이월';
+      $('carryInfo').textContent=`'${t.name}' (${t.type==='income'?'수입':'지출'} ${money(t.amount)})에서 ${toType==='income'?'수입':'지출'}으로 옮겨요. 옮긴 금액만큼 원래 기록에서 차감돼요.`;
+      $('carryCategory').innerHTML=toList.map(c=>`<option value="${c}">${catIcon(c)} ${c}</option>`).join('');
+      $('carryName').value='';
+      $('carryName').placeholder=toType==='income'?'예: 환급받은 금액':'예: 간식비';
+      $('carryAmount').value='';
+      $('carryAmount').max=t.amount;
+      openModal('carryModal');
+    }
+    $('carryForm').addEventListener('submit',e=>{
+      e.preventDefault();clearErrors(e.target);
+      const src=data.transactions.find(x=>x.id===$('carrySourceId').value);if(!src){closeAll();return}
+      const name=readName('carryName','fCarryName','이월될 항목 이름');
+      const amount=readAmount('carryAmount','fCarryAmount');
+      if(name===null||amount===null)return;
+      if(amount>src.amount){setErr('fCarryAmount',`원래 금액(${money(src.amount)})보다 많이 이월할 수 없어요.`);return}
+      const toType=src.type==='income'?'expense':'income';
+      const category=$('carryCategory').value;
+      // 1) 원본에서 이월 금액만큼 차감 (0이 되면 원본 거래 삭제)
+      src.amount-=amount;
+      // 2) 반대 유형의 새 거래를 같은 달로 추가 (새로 입력한 이름 사용)
+      data.transactions.unshift({id:uid(),type:toType,name,amount,category,date:src.date,created:Date.now(),carriedFrom:src.id});
+      let removed=false;
+      if(src.amount<=0){data.transactions=data.transactions.filter(x=>x.id!==src.id);removed=true}
+      const msg=removed
+        ? `전액을 ${toType==='income'?'수입':'지출'}으로 이월하고 원래 기록은 정리했어요.`
+        : `${money(amount)}을(를) ${toType==='income'?'수입':'지출'}으로 이월했어요. 원래 기록은 ${money(src.amount)}으로 줄었어요.`;
+      if(save(msg))closeAll();
+    });
 
     /* ===== 목표 ===== */
     function openGoal(id){
@@ -795,12 +969,33 @@
     }
 
     /* ===== 예산 ===== */
+    // 기본 지출 카테고리 + 사용자가 추가한(예산에만 있는) 카테고리
+    function budgetCatList(){
+      const extra=Object.keys(data.settings.categoryBudgets).filter(c=>!CATS_EXP.includes(c));
+      return [...CATS_EXP,...extra];
+    }
+    function budgetRowHtml(c){
+      return `<div class="brow"><label for="bc-${safe(c)}">${catIcon(c)} ${safe(c)}</label><input id="bc-${safe(c)}" data-cat="${safe(c)}" type="number" inputmode="numeric" min="0" step="1" placeholder="미설정" value="${data.settings.categoryBudgets[c]||''}"></div>`;
+    }
     function openBudget(){
-      clearErrors($('budgetForm'));$('budgetErr').style.display='none';
+      clearErrors($('budgetForm'));$('budgetErr').style.display='none';$('budgetNewCat').value='';
       $('budgetTotal').value=data.settings.monthlyBudget||'';
-      $('budgetCats').innerHTML=CATS_EXP.map(c=>`<div class="brow"><label for="bc-${c}">${catIcon(c)} ${c}</label><input id="bc-${c}" data-cat="${c}" type="number" inputmode="numeric" min="0" step="1" placeholder="미설정" value="${data.settings.categoryBudgets[c]||''}"></div>`).join('');
+      $('budgetCats').innerHTML=budgetCatList().map(budgetRowHtml).join('');
       openModal('budgetModal');
     }
+    // 새 카테고리 입력란 추가
+    $('budgetAddCat').addEventListener('click',()=>{
+      const inp=$('budgetNewCat'),name=inp.value.trim();
+      const be=$('budgetErr');be.style.display='none';
+      if(!name){be.textContent='추가할 카테고리 이름을 입력해 주세요.';be.style.display='block';inp.focus();return}
+      if(name.length>12){be.textContent='카테고리 이름은 12자 이내로 입력해 주세요.';be.style.display='block';return}
+      const exists=budgetCatList().some(c=>c.toLowerCase()===name.toLowerCase());
+      if(exists){be.textContent='이미 있는 카테고리예요.';be.style.display='block';return}
+      $('budgetCats').insertAdjacentHTML('beforeend',budgetRowHtml(name));
+      inp.value='';
+      const added=$('budgetCats').lastElementChild&&$('budgetCats').lastElementChild.querySelector('input');
+      if(added)added.focus();
+    });
     $('budgetForm').addEventListener('submit',e=>{
       e.preventDefault();clearErrors(e.target);const be=$('budgetErr');be.style.display='none';
       const total=readAmount('budgetTotal','fBudgetTotal',{min:0,allowEmpty:true});if(total===null)return;
@@ -820,9 +1015,11 @@
       const el=ev.target.closest('[data-act]');if(!el)return;
       const id=el.dataset.id;
       switch(el.dataset.act){
-        case 'open-tx':openTx();break;
-        case 'edit-tx':openTx(id);break;
+        case 'open-income':openTx('income');break;
+        case 'open-expense':openTx('expense');break;
+        case 'edit-tx':openTx(null,id);break;
         case 'del-tx':delTx(id);break;
+        case 'carry-tx':openCarry(id);break;
         case 'open-goal':openGoal();break;
         case 'edit-goal':openGoal(id);break;
         case 'del-goal':delGoal(id);break;
@@ -835,10 +1032,9 @@
         case 'close-modal':closeAll();break;
         case 'month-prev':view.month=shiftYm(view.month,-1);renderTransactions();break;
         case 'month-next':view.month=shiftYm(view.month,1);renderTransactions();break;
-        case 'tx-type':view.type=el.dataset.type;renderTransactions();break;
+        case 'gb-reload':loadGuestbook();break;
       }
     });
-    $('txCatFilter').addEventListener('change',e=>{view.cat=e.target.value;renderTransactions()});
     $('txSearch').addEventListener('input',e=>{view.q=e.target.value;renderTransactions()});
     document.querySelectorAll('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)closeAll()}));
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -848,10 +1044,10 @@
     navLinks.forEach(l=>l.addEventListener('click',()=>{navLinks.forEach(i=>i.classList.remove('active'));l.classList.add('active')}));
     if('IntersectionObserver' in window){
       const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-25% 0px -65% 0px'});
-      ['dashboard','transactions','goals','essential','budget','policy'].forEach(id=>{const s=$(id);if(s)io.observe(s)});
+      ['dashboard','transactions','goals','essential','budget','policy','guestbook'].forEach(id=>{const s=$(id);if(s)io.observe(s)});
     }
 
-    render();renderPolicies();
+    render();renderPolicies();loadGuestbook();
   </script>
 </body>
 </html>

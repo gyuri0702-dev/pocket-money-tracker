@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "용돈 관리 앱",
   "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
   "dependencies": {
     "@supabase/supabase-js": "2.45.4"
   }
